@@ -28,13 +28,14 @@ void shuffle(int *arr, int size) {
   for (int i = size - 1; i > 0; i--) {
     int j = rand() % (i + 1);
     int tmp = arr[i];
+
     arr[i] = arr[j];
     arr[j] = tmp;
   }
 }
 
 int weighted_random() {
-  int r = rand() % 100;
+  int r = rand() % 100; // Random number
   if (r < SINGLE_CELL_CHANCE)
     return 1;
   else if (r < DOUBLE_CELL_CHANCE + SINGLE_CELL_CHANCE)
